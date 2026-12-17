@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE FASHION PLUG | Upgrade Your Style - Fashion Store in Kampala</title>
+<meta name="description" content="THE FASHION PLUG - Upgrade Your Style. Shop Men, Women, Shoes & Accessories in Kampala. Order on WhatsApp, Cash on Delivery & Mobile Money.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="promo">🔥 UP TO 40% OFF - NEW DROP | Use code FASHION10 for 10% OFF</div>
+<header>
+  <button class="burger" onclick="toggleMenu()">☰</button>
+  <!-- Replace logo.png with your logo file -->
+  <a href="#" onclick="showPage('home')" class="logo"><img src="logo.png" alt="THE FASHION PLUG" onerror="this.style.display='none'"><span>THE <b>FASHION PLUG</b><small>UPGRADE YOUR STYLE</small></span></a>
+  <nav id="nav">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('shop')">Shop</a>
+    <a href="#" onclick="filterCat('Men')">Men</a>
+    <a href="#" onclick="filterCat('Women')">Women</a>
+    <a href="#" onclick="filterCat('Shoes')">Shoes</a>
+    <a href="#" onclick="showPage('about')">About</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+    
+  </nav>
+  <div class="icons">
+    <button onclick="showPage('shop')">🔍</button>
+    <button onclick="showPage('wishlist')">♡ <span id="wishCount">0</span></button>
+    <button onclick="showPage('cart')">🛒 <span id="cartCount">0</span></button>
+    <button class="adminBtn" onclick="showPage('admin')">Admin</button>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="page-home" class="page active">
+  <div class="hero">
+    <div><span class="badge">NEW DROP 2026</span><h1>Upgrade<br>Your <span>Style</span></h1>
+    <p>Premium streetwear, sneakers & accessories in Kampala. Cash on Delivery & Mobile Money accepted.</p>
+    <button class="btn" onclick="showPage('shop')">Shop Now →</button>
+    <a class="btn outline" href="https://wa.me/256778211232" target="_blank">Order on WhatsApp</a></div>
+    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900" alt="Fashion">
+  </div>
+
+  <h2>Featured Categories</h2>
+  <div class="grid cats" id="categories"></div>
+
+  <h2>✨ New Arrivals</h2><div class="slider" id="newArrivals"></div>
+  <h2>🔥 Best Sellers</h2><div class="grid" id="bestSellers"></div>
+  <h2>💸 Sale - Up To 40% Off</h2><div class="grid" id="saleProducts"></div>
+
+  <h2>What Customers Say</h2>
+  <div class="grid">
+    <div class="card pad">★★★★★<p>"Quality is top! Delivered same day in Kampala."</p><b>- Brian, Ntinda</b></div>
+    <div class="card pad">★★★★★<p>"Best plug for sneakers. Original and affordable."</p><b>- Sharon, Makerere</b></div>
+    <div class="card pad">★★★★★<p>"Ordered on WhatsApp, paid on delivery. Easy!"</p><b>- David, Entebbe</b></div>
+  </div>
+
+  <div class="newsletter"><h2>Join The Plug 🔌</h2>
+  <form onsubmit="subscribe(event)"><input required type="email" placeholder="Your email"><button class="btn">Subscribe</button></form></div>
+</section>
+
+<!-- SHOP -->
+<section id="page-shop" class="page">
+  <h1>Shop All</h1>
+  <div class="filters">
+    <input id="search" placeholder="Search products..." oninput="renderShop()">
+    <select id="fCat" onchange="renderShop()"><option>All</option><option>Men</option><option>Women</option><option>Shoes</option><option>Accessories</option></select>
+    <select id="fSize" onchange="renderShop()"><option value="">All Sizes</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>42</option><option>43</option></select>
+    <select id="fColor" onchange="renderShop()"><option value="">All Colors</option><option>Black</option><option>White</option><option>Maroon</option><option>Blue</option><option>Red</option></select>
+    <label>Max Price: <span id="priceLabel">200,000</span><input type="range" id="fPrice" min="20000" max="200000" value="200000" step="5000" oninput="renderShop()"></label>
+    <select id="sort" onchange="renderShop()"><option value="new">Newest</option><option value="low">Price Low-High</option><option value="high">Price High-Low</option></select>
+  </div>
+  <div class="grid" id="shopGrid"></div>
+</section>
+
+<!-- PRODUCT -->
+<section id="page-product" class="page"><div id="productDetail"></div><h2>Related Products</h2><div class="grid" id="related"></div></section>
+
+<!-- CART -->
+<section id="page-cart" class="page"><h1>Your Cart 🛒</h1><div id="cartItems"></div>
+<div class="summary">
+  <input id="promo" placeholder="Promo code (FASHION10)"><button class="btn" onclick="applyPromo()">Apply</button>
+  <p>Subtotal: <b id="subtotal">UGX 0</b></p><p>Delivery: <b id="deliveryFee">UGX 10,000</b></p>
+  <p>Discount: <b id="discount">UGX 0</b></p><h3>Total: <span id="total">UGX 0</span></h3>
+  <button class="btn big" onclick="showPage('checkout')">Checkout →</button>
+</div></section>
+
+<!-- CHECKOUT -->
+<section id="page-checkout" class="page"><h1>Checkout</h1>
+<form class="form" onsubmit="placeOrder(event)">
+  <input required id="cName" placeholder="Full Name"><input required id="cPhone" placeholder="Phone / WhatsApp">
+  <input type="email" id="cEmail" placeholder="Email"><input required id="cAddress" placeholder="Delivery Address">
+  <label><input type="radio" name="delivery" value="Delivery" checked onchange="renderCart()"> Delivery (UGX 10,000)</label>
+  <label><input type="radio" name="delivery" value="Pickup" onchange="renderCart()"> Pickup (Free)</label>
+  <select id="payment" onchange="paymentChange()"><option>Cash on Delivery</option><option>Mobile Money</option><option>Card</option></select>
+  <div id="payExtra"></div>
+  <button class="btn big">Place Order</button>
+</form></section>
+
+<section id="page-confirm" class="page"><div id="confirmBox"></div></section>
+<section id="page-wishlist" class="page"><h1>Wishlist ♡</h1><div class="grid" id="wishGrid"></div></section>
+
+<section id="page-about" class="page"><h1>About Us</h1><p>THE FASHION PLUG is Kampala's home for premium streetwear. We help you Upgrade Your Style with quality fashion, fair prices, and fast delivery across Uganda.</p></section>
+<section id="page-contact" class="page"><h1>Contact Us</h1><p>📍 Kampala, Uganda<br>📞 +256 778 211232<br>✉️ hello@fashionplug.ug</p>
+<form class="form" onsubmit="event.preventDefault();toast('Message sent!')"><input required placeholder="Name"><input required placeholder="Phone"><textarea placeholder="Message"></textarea><button class="btn">Send</button></form></section>
+
+<section id="page-track" class="page"><h1>Track Order</h1><form onsubmit="trackOrder(event)"><input id="trackInput" placeholder="e.g. FP-123456" required><button class="btn">Track</button></form><div id="trackResult"></div></section>
+
+<section id="page-login" class="page"><h1>Login / Sign Up</h1><form class="form" onsubmit="event.preventDefault();toast('Welcome to The Fashion Plug!');showPage('home')"><input required placeholder="Name"><input required type="email" placeholder="Email"><input required type="password" placeholder="Password"><button class="btn big">Continue</button></form></section>
+
+<!-- ADMIN -->
+<section id="page-admin" class="page">
+  <div id="adminLogin"><h1>Admin Login 🔐</h1>
+  <form class="form" onsubmit="adminLogin(event)"><input id="aEmail" placeholder="Email"><input id="aPass" type="password" placeholder="Password"><button class="btn big">Login</button></form></div>
+  <div id="adminDash" style="display:none">
+    <h1>Admin Dashboard</h1><div class="grid stats" id="stats"></div>
+    <h2>Add / Edit Product</h2>
+    <form class="form" onsubmit="saveProduct(event)">
+      <input type="hidden" id="pId"><input required id="pName" placeholder="Product Name">
+      <select id="pCat"><option>Men</option><option>Women</option><option>Shoes</option><option>Accessories</option></select>
+      <input required type="number" id="pPrice" placeholder="Price UGX"><input type="number" id="pOld" placeholder="Old Price">
+      <input type="number" id="pStock" placeholder="Stock" value="10"><input id="pImg" placeholder="Image URL">
+      <input type="file" accept="image/*" onchange="previewImg(event)"><img id="pPreview" style="max-width:150px">
+      <textarea id="pDesc" placeholder="Description"></textarea>
+      <label><input type="checkbox" id="pNew"> New</label><label><input type="checkbox" id="pBest"> Best Seller</label><label><input type="checkbox" id="pSale"> On Sale</label>
+      <button class="btn big">Save Product</button>
+    </form>
+    <h2>Products</h2><div id="adminProducts"></div>
+    <h2>Orders</h2><div id="adminOrders"></div>
+    <h2>Categories & Banner</h2>
+    <form class="form" onsubmit="event.preventDefault();toast('Banner updated!')"><input placeholder="Hero Title" value="Upgrade Your Style"><input placeholder="Promo Text"><button class="btn">Update Banner</button></form>
+    <button class="btn outline" onclick="logoutAdmin()">Logout</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="logo.png" alt="" style="height:60px" onerror="this.remove()">
+  <h3>THE FASHION PLUG</h3><p>Upgrade Your Style | Kampala, Uganda</p>
+  <p>WhatsApp | Instagram | TikTok | Facebook</p>
+  <p><a href="#" onclick="showPage('login')">Login</a> · <a href="#" onclick="showPage('admin')">Admin</a> · <a href="#" onclick="showPage('track')">Track Order</a></p>
+  <small>© 2026 THE FASHION PLUG. All rights reserved.</small>
+</footer>
+
+<div class="stickyCart" onclick="showPage('cart')">🛒 View Cart · <span id="stickyTotal">UGX 0</span></div>
+<a class="wa" href="https://wa.me/256778211232" target="_blank">💬</a>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
