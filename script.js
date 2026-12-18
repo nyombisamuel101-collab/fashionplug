@@ -41,7 +41,8 @@ function renderHome(){
  document.getElementById("categories").innerHTML=["Men","Women","Shoes","Accessories"].map(c=>`<div class="card pad" onclick="filterCat('${c}')"><h3>${c}</h3><p>Shop ${c} →</p></div>`).join("");
  document.getElementById("newArrivals").innerHTML=products.filter(p=>p.isNew).map(card).join("");
  document.getElementById("bestSellers").innerHTML=products.filter(p=>p.best).slice(0,8).map(card).join("");
- document.getElementById("saleProducts").innerHTML=products.filter(p=>p.sale).slice(0,8).map(card).join("");
+ const saleProducts=document.getElementById("saleProducts");
+ if(saleProducts)saleProducts.innerHTML=products.filter(p=>p.sale).slice(0,8).map(card).join("");
  updateCounts();
 }
 function filterCat(c){showPage("shop");document.getElementById("fCat").value=c;renderShop()}
