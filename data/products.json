@@ -1,0 +1,330 @@
+[
+  {
+    "id": 1,
+    "name": "Oversized Graphic Tee",
+    "cat": "Men",
+    "price": 45000,
+    "old": 65000,
+    "stock": 20,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Black",
+      "White",
+      "Maroon"
+    ],
+    "isNew": true,
+    "best": true,
+    "sale": true,
+    "img": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800",
+    "desc": "Premium cotton oversized tee."
+  },
+  {
+    "id": 2,
+    "name": "Streetwear Hoodie",
+    "cat": "Men",
+    "price": 85000,
+    "old": 110000,
+    "stock": 8,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Black",
+      "Blue"
+    ],
+    "isNew": true,
+    "best": true,
+    "sale": true,
+    "img": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800",
+    "desc": "Heavyweight fleece hoodie."
+  },
+  {
+    "id": 3,
+    "name": "Cargo Pants",
+    "cat": "Men",
+    "price": 75000,
+    "old": 0,
+    "stock": 15,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "best": true,
+    "img": "https://images.unsplash.com/photo-1517438476312-10d79c077509?w=800",
+    "desc": "6-pocket cargo pants."
+  },
+  {
+    "id": 4,
+    "name": "Denim Jacket",
+    "cat": "Women",
+    "price": 95000,
+    "old": 130000,
+    "stock": 5,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Blue"
+    ],
+    "isNew": true,
+    "sale": true,
+    "img": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=800",
+    "desc": "Classic denim jacket."
+  },
+  {
+    "id": 5,
+    "name": "Summer Dress",
+    "cat": "Women",
+    "price": 68000,
+    "old": 0,
+    "stock": 12,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Maroon",
+      "Red"
+    ],
+    "isNew": true,
+    "best": true,
+    "img": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800",
+    "desc": "Light & stylish dress."
+  },
+  {
+    "id": 6,
+    "name": "Women Handbag",
+    "cat": "Accessories",
+    "price": 90000,
+    "old": 120000,
+    "stock": 9,
+    "sizes": [
+      "M"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "best": true,
+    "sale": true,
+    "img": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800",
+    "desc": "Premium handbag."
+  },
+  {
+    "id": 7,
+    "name": "Running Sneakers",
+    "cat": "Shoes",
+    "price": 150000,
+    "old": 180000,
+    "stock": 14,
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45"
+    ],
+    "colors": [
+      "White",
+      "Black"
+    ],
+    "isNew": true,
+    "best": true,
+    "sale": true,
+    "img": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",
+    "desc": "Comfort running sneakers."
+  },
+  {
+    "id": 8,
+    "name": "White Sneakers",
+    "cat": "Shoes",
+    "price": 120000,
+    "old": 0,
+    "stock": 3,
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "colors": [
+      "White"
+    ],
+    "best": true,
+    "img": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800",
+    "desc": "Clean white sneakers."
+  },
+  {
+    "id": 9,
+    "name": "Heels",
+    "cat": "Shoes",
+    "price": 85000,
+    "old": 100000,
+    "stock": 7,
+    "sizes": [
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "colors": [
+      "Black",
+      "Red"
+    ],
+    "sale": true,
+    "img": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800",
+    "desc": "Elegant heels."
+  },
+  {
+    "id": 10,
+    "name": "Snapback Cap",
+    "cat": "Accessories",
+    "price": 35000,
+    "old": 0,
+    "stock": 30,
+    "sizes": [
+      "M"
+    ],
+    "colors": [
+      "Black",
+      "Maroon"
+    ],
+    "isNew": true,
+    "img": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800",
+    "desc": "Adjustable cap."
+  },
+  {
+    "id": 11,
+    "name": "Sunglasses",
+    "cat": "Accessories",
+    "price": 40000,
+    "old": 55000,
+    "stock": 25,
+    "sizes": [
+      "M"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "sale": true,
+    "best": true,
+    "img": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800",
+    "desc": "UV protection sunglasses."
+  },
+  {
+    "id": 12,
+    "name": "Luxury Watch",
+    "cat": "Accessories",
+    "price": 180000,
+    "old": 0,
+    "stock": 4,
+    "sizes": [
+      "M"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "isNew": true,
+    "img": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800",
+    "desc": "Premium watch."
+  },
+  {
+    "id": 13,
+    "name": "Women Blazer",
+    "cat": "Women",
+    "price": 110000,
+    "old": 0,
+    "stock": 6,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "best": true,
+    "img": "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=800",
+    "desc": "Smart blazer."
+  },
+  {
+    "id": 14,
+    "name": "Men Shirt",
+    "cat": "Men",
+    "price": 55000,
+    "old": 70000,
+    "stock": 18,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "White",
+      "Blue"
+    ],
+    "sale": true,
+    "img": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800",
+    "desc": "Smart casual shirt."
+  },
+  {
+    "id": 15,
+    "name": "Jeans",
+    "cat": "Women",
+    "price": 70000,
+    "old": 0,
+    "stock": 0,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Blue"
+    ],
+    "img": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800",
+    "desc": "Slim fit jeans."
+  },
+  {
+    "id": 16,
+    "name": "Boots",
+    "cat": "Shoes",
+    "price": 160000,
+    "old": 190000,
+    "stock": 6,
+    "sizes": [
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "isNew": true,
+    "sale": true,
+    "img": "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=800",
+    "desc": "Strong boots."
+  }
+]

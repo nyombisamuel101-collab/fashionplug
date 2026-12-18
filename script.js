@@ -1,7 +1,8 @@
 // THE FASHION PLUG - script.js
 const WHATSAPP="256778211232";
 const UGX=n=>"UGX "+Number(n).toLocaleString();
-let products=JSON.parse(localStorage.getItem("fp_products")||"null")||[
+let products=[];
+/* legacy local seed
 {id:1,name:"Oversized Graphic Tee",cat:"Men",price:45000,old:65000,stock:20,sizes:["S","M","L","XL","XXL"],colors:["Black","White","Maroon"],isNew:true,best:true,sale:true,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800",desc:"Premium cotton oversized tee."},
 {id:2,name:"Streetwear Hoodie",cat:"Men",price:85000,old:110000,stock:8,sizes:["M","L","XL"],colors:["Black","Blue"],isNew:true,best:true,sale:true,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800",desc:"Heavyweight fleece hoodie."},
 {id:3,name:"Cargo Pants",cat:"Men",price:75000,old:0,stock:15,sizes:["S","M","L","XL"],colors:["Black"],best:true,img:"https://images.unsplash.com/photo-1517438476312-10d79c077509?w=800",desc:"6-pocket cargo pants."},
@@ -18,13 +19,13 @@ let products=JSON.parse(localStorage.getItem("fp_products")||"null")||[
 {id:14,name:"Men Shirt",cat:"Men",price:55000,old:70000,stock:18,sizes:["S","M","L","XL"],colors:["White","Blue"],sale:true,img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800",desc:"Smart casual shirt."},
 {id:15,name:"Jeans",cat:"Women",price:70000,old:0,stock:0,sizes:["S","M","L"],colors:["Blue"],img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800",desc:"Slim fit jeans."},
 {id:16,name:"Boots",cat:"Shoes",price:160000,old:190000,stock:6,sizes:["41","42","43","44"],colors:["Black"],isNew:true,sale:true,img:"https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=800",desc:"Strong boots."}
-];
-products=products.map(p=>({...p,colors:(p.colors||[]).map(c=>c==="Yellow"?"Maroon":c)}));
+*/
+async function loadProducts(){try{products=await fetch("/api/products").then(r=>r.json());}catch{products=[]}renderHome()}
 let cart=JSON.parse(localStorage.getItem("fp_cart")||"[]");                   
 let wishlist=JSON.parse(localStorage.getItem("fp_wish")||"[]");
 let orders=JSON.parse(localStorage.getItem("fp_orders")||"[]");
 let discountRate=0, current=null, selSize="", selColor="", qty=1;
-const save=()=>{localStorage.setItem("fp_products",JSON.stringify(products));localStorage.setItem("fp_cart",JSON.stringify(cart));localStorage.setItem("fp_wish",JSON.stringify(wishlist));localStorage.setItem("fp_orders",JSON.stringify(orders))};
+const save=()=>{localStorage.setItem("fp_cart",JSON.stringify(cart));localStorage.setItem("fp_wish",JSON.stringify(wishlist));localStorage.setItem("fp_orders",JSON.stringify(orders))};
 function toast(m){let t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500)}
 function toggleMenu(){document.getElementById("nav").classList.toggle("open")}
 function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById("page-"+p).classList.add("active");window.scrollTo(0,0);document.getElementById("nav").classList.remove("open");if(p==="shop")renderShop();if(p==="cart"||p==="checkout")renderCart();if(p==="wishlist")renderWish();if(p==="admin")renderAdmin()}
@@ -120,15 +121,17 @@ async function renderAdmin(){
  <div class="card"><b>${products.length}</b><p>Total Products</p></div>
  <div class="card"><b>${products.filter(p=>p.stock<=5).length}</b><p>Low Stock Alerts</p></div>`;
  document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="cartRow"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br>${p.cat} · ${UGX(p.price)} · Stock ${p.stock}</div>
- <button class="btn" onclick="editProduct(${p.id})">Edit</button><button class="btn outline" onclick="if(confirm('Delete?')){products=products.filter(x=>x.id!==${p.id});save();renderAdmin();renderHome()}">Delete</button></div>`).join("");
+ <button class="btn" onclick="editProduct(${p.id})">Edit</button><button class="btn outline" onclick="deleteProduct(${p.id})">Delete</button></div>`).join("");
  document.getElementById("adminOrders").innerHTML=orders.length?orders.map((o,i)=>`<div class="card pad"><b>${o.num}</b> - ${o.name} (${o.phone})<br>${o.address} · ${o.payment} · ${o.total}<br>
  <select onchange="orders[${i}].status=this.value;save();toast('Status updated')">${["Pending","Processing","Shipped","Delivered","Cancelled"].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join("")}</select></div>`).join(""):"<p>No orders yet.</p>";
 }
 function previewImg(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{document.getElementById("pImg").value=r.result;document.getElementById("pPreview").src=r.result};r.readAsDataURL(f)}
 function editProduct(id){let p=products.find(x=>x.id===id);
  pId.value=p.id;pName.value=p.name;pCat.value=p.cat;pPrice.value=p.price;pOld.value=p.old||"";pStock.value=p.stock;pImg.value=p.img;pDesc.value=p.desc;pNew.checked=!!p.isNew;pBest.checked=!!p.best;pSale.checked=!!p.sale;window.scrollTo(0,400)}
-function saveProduct(e){e.preventDefault();let id=pId.value?+pId.value:Date.now();
+async function deleteProduct(id){if(!confirm("Delete?"))return;let response=await fetch("/api/products/"+id,{method:"DELETE"});if(!response.ok)return toast("Delete failed");await loadProducts();renderAdmin();toast("Product deleted")}
+async function saveProduct(e){e.preventDefault();let id=pId.value?+pId.value:Date.now();
  let data={id,name:pName.value,cat:pCat.value,price:+pPrice.value,old:+pOld.value||0,stock:+pStock.value,img:pImg.value||"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800",desc:pDesc.value,isNew:pNew.checked,best:pBest.checked,sale:pSale.checked,sizes:pCat.value==="Shoes"?["40","41","42","43","44"]:["S","M","L","XL","XXL"],colors:["Black","White"]};
- let i=products.findIndex(x=>x.id===id);if(i>=0)products[i]=data;else products.unshift(data);
- save();renderAdmin();renderHome();toast("Product saved! Live on store ✅");e.target.reset();pId.value=""}
-renderHome();
+ let response=await fetch("/api/products",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+ if(!response.ok)return toast("Could not save product");
+ await loadProducts();renderAdmin();toast("Product saved! Live on store ✅");e.target.reset();pId.value=""}
+loadProducts();
